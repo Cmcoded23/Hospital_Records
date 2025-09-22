@@ -115,14 +115,8 @@ def patient_for_doctor(doc_first_name, doc_last_name=None):
 
 
 def all_upcoming_appointments():
-    upcoming = []
-    for each_appointment in Appointment.objects.all():
-        if each_appointment.get_status() == "Scheduled":
-            upcoming.append(each_appointment)
-    if upcoming == []:
-        return "No appointments today"
-    else:
-        return upcoming.copy()
+    z = Appointment.objects.filter(status="Scheduled")
+    return z
 
 
 def more_than_twice():
